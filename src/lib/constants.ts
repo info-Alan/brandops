@@ -20,7 +20,9 @@ export const INSTAGRAM_URL =
 
 export const INSTAGRAM_PROFILE_URL = "https://www.instagram.com/brandops_";
 
-export const PORTFOLIO_PDF_URL = "https://crudops.com/brandops-portfolio.pdf";
+export const PORTFOLIO_PDF_URL = "/BrandOps%20Portfolio.pdf";
+
+export const CRUDOPS_URL = "https://crudops.com/";
 
 export const CONTACT_EMAIL = "connect@brandops.live";
 
@@ -28,7 +30,7 @@ export const NAV_ITEMS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Portfolio", href: "/portfolio" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ] as const;

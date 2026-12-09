@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BrandOpsShell, { WhatsAppIcon } from "@/components/BrandOpsShell";
-import { buildWhatsAppUrl, SITE_URL } from "@/lib/constants";
+import { buildWhatsAppUrl, CRUDOPS_URL, SITE_URL } from "@/lib/constants";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 import styles from "../brandops.module.css";
 
@@ -80,8 +80,16 @@ export default function AboutPage() {
           </h1>
           <p className={styles.pageLead}>
             BrandOps is a brand strategy, creative, and advertising practice in
-            Kochi, Kerala—part of CrudOps—helping ambitious businesses build
-            complete brand systems.
+            Kochi, Kerala—part of{" "}
+            <a
+              href={CRUDOPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#facc15] hover:underline underline-offset-4"
+            >
+              CrudOps
+            </a>
+            —helping ambitious businesses build complete brand systems.
           </p>
         </div>
       </section>
@@ -109,7 +117,16 @@ export default function AboutPage() {
               </p>
               <p className={styles.bodyCopyLight}>
                 Operating from <strong>Kochi, Kerala</strong> as the dedicated
-                branding division of <strong>CrudOps</strong>, BrandOps unites
+                branding division of{" "}
+                <a
+                  href={CRUDOPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold underline underline-offset-4 hover:text-[#e50914] transition-colors"
+                >
+                  CrudOps
+                </a>
+                , BrandOps unites
                 brand strategists, graphic designers, content creators, and
                 performance marketers. We partner with startups, retail and
                 hospitality brands, real estate companies, and established

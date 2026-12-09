@@ -23,24 +23,28 @@ const CAPABILITIES = [
     slug: "brand-identity",
     title: "Brand Identity & Visual Systems",
     desc: "Logo design, color systems, typography, graphic design, and digital brand guidelines engineered for startups and established businesses in Kochi and across Kerala.",
+    image: "/blog/brand-systems.webp",
   },
   {
     num: "002",
     slug: "brand-strategy",
     title: "Brand Strategy & Positioning",
     desc: "Market positioning, corporate branding, rebranding strategy, and messaging frameworks that give your business a clear competitive edge.",
+    image: "/blog/brand-strategy.webp",
   },
   {
     num: "003",
     slug: "social-media-content",
     title: "Social Media Branding & Content",
     desc: "Consistent content creation, creative direction, and visual storytelling engines built for Instagram, LinkedIn, and modern digital feeds.",
+    image: "/blog/content-systems.webp",
   },
   {
     num: "004",
     slug: "meta-ads-campaigns",
     title: "Advertising & Meta Ads Campaigns",
     desc: "Creative advertising design, Meta Ads management (Facebook & Instagram ads), and launch campaigns built to drive qualified enquiries.",
+    image: "/blog/meta-ads-growth.webp",
   },
 ];
 
@@ -245,6 +249,14 @@ export default function Home() {
                   textDecoration: "none",
                 }}
               >
+                <Image
+                  src={item.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 700px) 100vw, 50vw"
+                  className={styles.philCardBgImg}
+                  aria-hidden="true"
+                />
                 <div className={styles.philCardNum}>{item.num}</div>
                 <div className={styles.philCardDivider} />
                 <h3 className={styles.philCardTitle}>{item.title}</h3>
@@ -282,8 +294,8 @@ export default function Home() {
                 Branding &amp; Campaign Portfolio
               </h2>
             </div>
-            <Link href="/portfolio" className={styles.secondaryBtn}>
-              Explore Full Portfolio →
+            <Link href="/gallery" className={styles.secondaryBtn}>
+              Explore Full Gallery →
             </Link>
           </div>
 
@@ -291,7 +303,7 @@ export default function Home() {
             {FEATURED_PANORAMIC.map((item) => (
               <Link
                 key={item.title}
-                href="/portfolio"
+                href="/gallery"
                 className={styles.feedCard}
                 style={{ textDecoration: "none" }}
               >

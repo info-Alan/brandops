@@ -7,13 +7,16 @@ import { useEffect, useRef, useState } from "react";
 import styles from "@/app/brandops.module.css";
 import {
   CONTACT_EMAIL,
+  CRUDOPS_URL,
   INSTAGRAM_PROFILE_URL,
   INSTAGRAM_URL,
   NAV_ITEMS,
+  PORTFOLIO_PDF_URL,
   WHATSAPP_DISPLAY,
   WHATSAPP_URL,
 } from "@/lib/constants";
 import { SERVICES_DATA, SUBMENU_SERVICES } from "@/lib/services";
+import CookieConsent from "@/components/CookieConsent";
 
 interface Particle {
   x: number;
@@ -255,9 +258,23 @@ export default function BrandOpsShell({
             </nav>
 
             <div className={styles.headerActions}>
-              <Link href="/portfolio" className={styles.portfolioBtn}>
+              <a
+                href={CRUDOPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.crudopsBtn}
+                title="CrudOps — Custom Software Development & Cloud Engineering"
+              >
+                CrudOps ↗
+              </a>
+
+              <a
+                href={PORTFOLIO_PDF_URL}
+                download="BrandOps-Portfolio.pdf"
+                className={styles.portfolioBtn}
+              >
                 Portfolio
-              </Link>
+              </a>
 
               <button
                 type="button"
@@ -326,176 +343,220 @@ export default function BrandOpsShell({
         <footer className={styles.footer}>
           <div className={styles.footerInner}>
             <div className={styles.footerLeft}>
-                <Link href="/" aria-label="BrandOps Home">
-                  <Image
-                    src="/logo/brandops-transparent.png"
-                    alt="BrandOps"
-                    width={132}
-                    height={22}
-                    style={{ width: "132px", height: "auto" }}
-                  />
-                </Link>
-                <span className={styles.footerBy}>A CrudOps Brand</span>
-                <p className={styles.footerCenter}>
-                  Brand systems, not just logos — crafted in Kochi, Kerala for
-                  ambitious brands worldwide.
-                </p>
-              </div>
-
-              <div>
-                <div className={styles.footerColTitle}>Explore</div>
-                <div className={styles.footerColList}>
-                  {NAV_ITEMS.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className={styles.footerSocial}
-                      >
-                        {item.label}
-                      </Link>
-                ))}
-                    </div>
+              <Link href="/" aria-label="BrandOps Home">
+                <Image
+                  src="/logo/brandops-transparent.png"
+                  alt="BrandOps"
+                  width={132}
+                  height={22}
+                  style={{ width: "132px", height: "auto" }}
+                />
+              </Link>
+              <span className={styles.footerBy}>
+                A{" "}
+                <a
+                  href={CRUDOPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#facc15] hover:underline underline-offset-4"
+                >
+                  CrudOps
+                </a>{" "}
+                Brand
+              </span>
+              <p className={styles.footerCenter}>
+                Brand systems, not just logos — crafted in Kochi, Kerala for
+                ambitious brands worldwide.
+              </p>
             </div>
 
-                  <div>
-                    <div className={styles.footerColTitle}>Services</div>
-                    <div className={styles.footerColList}>
-                      {SERVICES_DATA.map((srv) => (
-                        <Link
-                          key={srv.slug}
-                          href={`/services/${srv.slug}`}
-                          className={styles.footerSocial}
-                        >
-                          {srv.shortTitle}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-
-                    <div>
-                      <div className={styles.footerColTitle}>Connect</div>
-                      <div className={styles.footerRight}>
-                        <a
-                          href={WHATSAPP_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={styles.footerSocial}
-                        >
-                          WhatsApp · {WHATSAPP_DISPLAY}
-                        </a>
-                        <a
-                          href={`mailto:${CONTACT_EMAIL}`}
-                          className={styles.footerSocial}
-                        >
-                          {CONTACT_EMAIL}
-                        </a>
-                        <a
-                          href={INSTAGRAM_PROFILE_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={styles.footerSocial}
-                        >
-                          Instagram · @brandops_
-                        </a>
-                        <a
-                          href="https://crudops.com"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={styles.footerSocial}
-                        >
-                          crudops.com ↗
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className={styles.footerDivider} />
-
-                  <div className={styles.footerBottom}>
-                    <span>© 2026 BrandOps — A CrudOps Brand</span>
-                    <span>Kochi, Kerala · India</span>
-                  </div>
-                </footer>
-              </div>
-
-              {/* Floating Contact Pill Dock */}
-              <div aria-label="Quick Contact" className={styles.floatingRoot}>
-                {dockExpanded ? (
-                  <div className={styles.floatingPillBar}>
-                    <a
-                      href={WHATSAPP_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Chat on WhatsApp (${WHATSAPP_DISPLAY})`}
-                      title="WhatsApp"
-                      className={styles.floatingPillAction}
-                    >
-                      <WhatsAppIcon size={18} />
-                    </a>
-                    <a
-                      href={INSTAGRAM_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Follow @brandops_ on Instagram"
-                      title="Instagram"
-                      className={styles.floatingPillAction}
-                    >
-                      <InstagramIcon size={18} />
-                    </a>
-                    <a
-                      href={`mailto:${CONTACT_EMAIL}`}
-                      aria-label={`Email ${CONTACT_EMAIL}`}
-                      title="Email"
-                      className={styles.floatingPillAction}
-                    >
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <rect x="2" y="4" width="20" height="16" rx="2" />
-                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                      </svg>
-                    </a>
-                    <span className={styles.floatingPillDivider} aria-hidden="true" />
-                    <button
-                      type="button"
-                      onClick={() => setDockExpanded(false)}
-                      aria-label="Collapse quick contact bar"
-                      className={styles.floatingPillClose}
-                    >
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M18 6 6 18M6 6l12 12" />
-                      </svg>
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setDockExpanded(true)}
-                    aria-label="Open quick contact options"
-                    className={styles.floatingPillCollapsed}
+            <div>
+              <div className={styles.footerColTitle}>Explore</div>
+              <div className={styles.footerColList}>
+                {NAV_ITEMS.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={styles.footerSocial}
                   >
-                    <WhatsAppIcon size={20} />
-                  </button>
-                )}
+                    {item.label}
+                  </Link>
+                ))}
               </div>
-            </>
-            );
+            </div>
+
+            <div>
+              <div className={styles.footerColTitle}>Services</div>
+              <div className={styles.footerColList}>
+                {SERVICES_DATA.map((srv) => (
+                  <Link
+                    key={srv.slug}
+                    href={`/services/${srv.slug}`}
+                    className={styles.footerSocial}
+                  >
+                    {srv.shortTitle}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className={styles.footerColTitle}>Connect</div>
+              <div className={styles.footerRight}>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.footerSocial}
+                >
+                  WhatsApp · {WHATSAPP_DISPLAY}
+                </a>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className={styles.footerSocial}
+                >
+                  {CONTACT_EMAIL}
+                </a>
+                <a
+                  href={INSTAGRAM_PROFILE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.footerSocial}
+                >
+                  Instagram · @brandops_
+                </a>
+                <a
+                  href={CRUDOPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.footerSocial}
+                >
+                  CrudOps · Software &amp; Cloud ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.footerDivider} />
+
+          <div className={styles.footerBottom}>
+            <span>
+              © 2026 BrandOps — A{" "}
+              <a
+                href={CRUDOPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#facc15] hover:underline underline-offset-4"
+              >
+                CrudOps
+              </a>{" "}
+              Brand
+            </span>
+            <div className="flex flex-wrap items-center gap-5">
+              <Link
+                href="/privacy-policy"
+                className="hover:text-white transition-colors"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                href="/terms"
+                className="hover:text-white transition-colors"
+              >
+                Terms &amp; Conditions
+              </Link>
+              <Link
+                href="/cookie-policy"
+                className="hover:text-white transition-colors"
+              >
+                Cookie Policy
+              </Link>
+            </div>
+            <span>Kochi, Kerala · India</span>
+          </div>
+        </footer>
+      </div>
+
+      <CookieConsent />
+
+      {/* Floating Contact Pill Dock */}
+      <div aria-label="Quick Contact" className={styles.floatingRoot}>
+        {dockExpanded ? (
+          <div className={styles.floatingPillBar}>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Chat on WhatsApp (${WHATSAPP_DISPLAY})`}
+              title="WhatsApp"
+              className={styles.floatingPillAction}
+            >
+              <WhatsAppIcon size={18} />
+            </a>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow @brandops_ on Instagram"
+              title="Instagram"
+              className={styles.floatingPillAction}
+            >
+              <InstagramIcon size={18} />
+            </a>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              aria-label={`Email ${CONTACT_EMAIL}`}
+              title="Email"
+              className={styles.floatingPillAction}
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </a>
+            <span className={styles.floatingPillDivider} aria-hidden="true" />
+            <button
+              type="button"
+              onClick={() => setDockExpanded(false)}
+              aria-label="Collapse quick contact bar"
+              className={styles.floatingPillClose}
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setDockExpanded(true)}
+            aria-label="Open quick contact options"
+            className={styles.floatingPillCollapsed}
+          >
+            <WhatsAppIcon size={20} />
+          </button>
+        )}
+      </div>
+    </>
+  );
 }
 
