@@ -193,7 +193,7 @@ export default function Home() {
         </div>
 
         <div
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1200px] mx-auto mt-16"
+          className="grid grid-cols-3 gap-2.5 sm:gap-4 md:gap-6 max-w-[1200px] mx-auto mt-10 md:mt-16"
         >
           {STUDIO_CRAFT_VISUALS.map((item) => (
             <div
@@ -204,7 +204,7 @@ export default function Home() {
                 src={item.image}
                 alt={item.alt}
                 fill
-                sizes="(max-width: 768px) 100vw, 380px"
+                sizes="(max-width: 768px) 33vw, 380px"
                 style={{ objectFit: "cover" }}
               />
             </div>

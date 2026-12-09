@@ -255,25 +255,9 @@ export default function BrandOpsShell({
             </nav>
 
             <div className={styles.headerActions}>
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.portfolioBtn}
-              >
-                <WhatsAppIcon size={14} />
-                WhatsApp
-              </a>
-
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.igLink}
-              >
-                <InstagramIcon size={15} />
-                @brandops_
-              </a>
+              <Link href="/portfolio" className={styles.portfolioBtn}>
+                Portfolio
+              </Link>
 
               <button
                 type="button"

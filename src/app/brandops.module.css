@@ -206,6 +206,15 @@
   overflow: hidden;
 }
 
+@media (max-width: 860px) {
+  .hero {
+    height: auto;
+    min-height: 100svh;
+    padding: 96px 0 48px;
+    align-items: flex-start;
+  }
+}
+
 .heroParallax {
   will-change: transform;
   z-index: 10;
