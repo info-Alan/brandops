@@ -1175,197 +1175,134 @@
 .footer {
   background: var(--bo-black-mid);
   z-index: 10;
-  border-top: 1px solid #ffffff0f;
-  padding: clamp(48px, 6vw, 72px) clamp(24px, 6vw, 80px) clamp(24px, 3vw, 36px);
   border-top: 1px solid #ffffff12;
   padding: clamp(56px, 7vw, 88px) clamp(24px, 6vw, 80px) clamp(24px, 3vw, 36px);
   position: relative;
 }
 
 .footerInner {
-  grid-template-columns: 1fr 2fr 1fr;
   grid-template-columns: 1.45fr 0.85fr 1fr 1fr;
   align-items: start;
-  gap: 40px;
   gap: clamp(28px, 4vw, 56px);
   max-width: 1200px;
-  margin: 0 auto 48px;
   margin: 0 auto 52px;
   display: grid;
 }
 
-@media (max-width: 700px) {
-  @media (max-width: 920px) {
-    .footerInner {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 36px;
-    }
+@media (max-width: 920px) {
+  .footerInner {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px;
+  }
+}
 
-    @media (max-width: 920px) {
-      .footerInner {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 36px;
-      }
-    }
+@media (max-width: 560px) {
+  .footerInner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
 
-    @media (max-width: 560px) {
-      .footerInner {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
+.footerLeft {
+  flex-direction: column;
+  gap: 14px;
+  display: flex;
+}
 
-      @media (max-width: 560px) {
-        .footerInner {
-          grid-template-columns: 1fr;
-          gap: 32px;
-        }
-      }
+.footerColTitle {
+  font-family: var(--bo-font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bo-red);
+  margin-bottom: 16px;
+}
 
-      .footerLeft {
-        flex-direction: column;
-        gap: 6px;
-        gap: 14px;
-        display: flex;
-      }
+.footerColList {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
 
-      .footerLeft {
-        flex-direction: column;
-        gap: 14px;
-        display: flex;
-      }
+.footerBrand {
+  font-family: var(--bo-font-display);
+  color: var(--bo-white);
+  letter-spacing: 0.08em;
+  font-size: 24px;
+}
 
-      .footerColTitle {
-        font-family: var(--bo-font-sans);
-        font-size: 10px;
-        font-weight: 600;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--bo-red);
-        margin-bottom: 16px;
-      }
+.footerBy {
+  font-family: var(--bo-font-sans);
+  color: #ffffff40;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 10px;
+}
 
-      .footerColList {
-        display: flex;
-        flex-direction: column;
-        gap: 11px;
-      }
+.footerCenter {
+  font-family: var(--bo-font-serif);
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 16px;
+  line-height: 1.55;
+  font-style: italic;
+  max-width: 290px;
+}
 
-      .footerBrand {
-        font-family: var(--bo-font-display);
-        color: var(--bo-white);
-        letter-spacing: 0.08em;
-        font-size: 24px;
-      }
+.footerRight {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+  display: flex;
+}
 
-      .footerBy {
-        font-family: var(--bo-font-sans);
-        color: #ffffff40;
-        letter-spacing: 0.12em;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        font-size: 11px;
-        font-size: 10px;
-      }
+.footerSocial {
+  font-family: var(--bo-font-sans);
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.65);
+  transition: color 0.2s var(--bo-ease), transform 0.2s var(--bo-ease);
+  font-size: 13px;
+  font-weight: 400;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
 
-      .footerCenter {
-        font-family: var(--bo-font-serif);
-        color: #ffffff4d;
-        text-align: center;
-        padding-top: 4px;
-        font-size: clamp(14px, 1.2vw, 16px);
-        color: rgba(255, 255, 255, 0.58);
-        font-size: 16px;
-        line-height: 1.55;
-        font-style: italic;
-        max-width: 290px;
-      }
+.footerSocial:hover {
+  color: var(--bo-white);
+  transform: translateX(2px);
+}
 
-      .footerRight {
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 12px;
-        align-items: flex-start;
-        gap: 11px;
-        display: flex;
-      }
+.footerDivider {
+  background: #ffffff0f;
+  max-width: 1200px;
+  height: 1px;
+  margin: 0 auto 24px;
+}
 
-      @media (max-width: 700px) {
-        .footerRight {
-          align-items: flex-start;
-        }
+.footerBottom {
+  max-width: 1200px;
+  font-family: var(--bo-font-sans);
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 auto;
+  font-size: 10px;
+  display: flex;
+}
 
-        .footerCenter {
-          text-align: left;
-        }
-      }
+@media (max-width: 600px) {
+  .footerBottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
 
-      .footerSocial {
-        font-family: var(--bo-font-sans);
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: #ffffff59;
-        transition: color 0.2s var(--bo-ease);
-        font-size: 12px;
-        font-weight: 500;
-        letter-spacing: 0.04em;
-        color: rgba(255, 255, 255, 0.65);
-        transition: color 0.2s var(--bo-ease), transform 0.2s var(--bo-ease);
-        font-size: 13px;
-        font-weight: 400;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-      }
-
-      .footerSocial:hover {
-        color: var(--bo-white);
-        transform: translateX(2px);
-      }
-
-      .footerDivider {
-        background: #ffffff0f;
-        max-width: 1200px;
-        height: 1px;
-        margin: 0 auto 24px;
-      }
-
-      .footerBottom {
-        max-width: 1200px;
-        font-family: var(--bo-font-sans);
-        color: #ffffff33;
-        letter-spacing: 0.06em;
-        color: rgba(255, 255, 255, 0.35);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        justify-content: space-between;
-        align-items: center;
-        margin: 0 auto;
-        font-size: 11px;
-        font-size: 10px;
-        display: flex;
-      }
-
-      @media (max-width: 500px) {
-        @media (max-width: 600px) {
-          .footerBottom {
-            flex-direction: column;
-            gap: 8px;
-            align-items: flex-start;
-            gap: 10px;
-          }
-
-          @media (max-width: 600px) {
-            .footerBottom {
-              flex-direction: column;
-              align-items: flex-start;
-              gap: 10px;
-            }
-          }
-
-          /* Floating Instagram Dock */
-          /* Floating Quick Contact Pill */
-          /* Floating Quick Contact Pill */
+/* Floating Quick Contact Pill */
           .floatingRoot {
             position: fixed;
             right: 24px;
