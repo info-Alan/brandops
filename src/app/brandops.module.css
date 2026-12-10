@@ -166,10 +166,6 @@
 }
 
 @media (max-width: 520px) {
-    padding: 5px 10px;
-    font-size: 11px;
-  }
-
   .portfolioBtn {
     padding: 5px 10px;
     font-size: 11px;
@@ -177,41 +173,23 @@
 }
 
 .igLink {
-  .igLink {
-    color: #ffffff99;
-    font-family: var(--bo-font-sans);
-    letter-spacing: 0.08em;
-    transition: color 0.2s var(--bo-ease), background 0.2s var(--bo-ease),
-      border-color 0.2s var(--bo-ease);
-    border: 1px solid #ffffff1a;
-    border-radius: 40px;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    font-size: 12px;
-    font-weight: 500;
-    text-decoration: none;
-    display: flex;
-  }
+  color: #ffffff99;
+  font-family: var(--bo-font-sans);
+  letter-spacing: 0.08em;
+  transition: color 0.2s var(--bo-ease), background 0.2s var(--bo-ease),
+    border-color 0.2s var(--bo-ease);
+  border: 1px solid #ffffff1a;
+  border-radius: 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  display: flex;
+}
 
-  .igLink {
-    color: #ffffff99;
-    font-family: var(--bo-font-sans);
-    letter-spacing: 0.08em;
-    transition: color 0.2s var(--bo-ease), background 0.2s var(--bo-ease),
-      border-color 0.2s var(--bo-ease);
-    border: 1px solid #ffffff1a;
-    border-radius: 40px;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    font-size: 12px;
-    font-weight: 500;
-    text-decoration: none;
-    display: flex;
-  }
-
-  .igLink:hover {
+.igLink:hover {
     color: var(--bo-white);
     background: #ffffff0a;
     border-color: #ffffff4d;
