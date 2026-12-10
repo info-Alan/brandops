@@ -255,19 +255,18 @@ export default function BrandOpsShell({
                   </Link>
                 );
               })}
-            </nav>
-
-            <div className={styles.headerActions}>
               <a
                 href={CRUDOPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={styles.crudopsBtn}
+                className={`${styles.navLink} ${styles.navLinkYellow}`}
                 title="CrudOps — Custom Software Development & Cloud Engineering"
               >
                 CrudOps ↗
               </a>
+            </nav>
 
+            <div className={styles.headerActions}>
               <a
                 href={PORTFOLIO_PDF_URL}
                 download="BrandOps-Portfolio.pdf"
@@ -313,6 +312,16 @@ export default function BrandOpsShell({
                   </Link>
                 );
               })}
+              <a
+                href={CRUDOPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`${styles.mobileNavLink} ${styles.navLinkYellow}`}
+                title="CrudOps — Custom Software Development & Cloud Engineering"
+              >
+                CrudOps ↗
+              </a>
             </nav>
             <div className={styles.mobileDrawerMeta}>
               <a
@@ -353,16 +362,15 @@ export default function BrandOpsShell({
                 />
               </Link>
               <span className={styles.footerBy}>
-                A{" "}
+                Supported by{" "}
                 <a
                   href={CRUDOPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#facc15] hover:underline underline-offset-4"
+                  className="text-white/80 hover:text-white underline underline-offset-4 transition-colors"
                 >
                   CrudOps
-                </a>{" "}
-                Brand
+                </a>
               </span>
               <p className={styles.footerCenter}>
                 Brand systems, not just logos — crafted in Kochi, Kerala for
@@ -441,16 +449,15 @@ export default function BrandOpsShell({
 
           <div className={styles.footerBottom}>
             <span>
-              © 2026 BrandOps — A{" "}
+              © 2026 BrandOps — Supported by{" "}
               <a
                 href={CRUDOPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#facc15] hover:underline underline-offset-4"
+                className="text-white/75 hover:text-white underline underline-offset-4 transition-colors"
               >
                 CrudOps
-              </a>{" "}
-              Brand
+              </a>
             </span>
             <div className="flex flex-wrap items-center gap-5">
               <Link
